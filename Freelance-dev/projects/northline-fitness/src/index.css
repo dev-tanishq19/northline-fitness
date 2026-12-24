@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — dark athletic aesthetic */
+  --color-ink: #0a0a0b;
+  --color-charcoal: #131316;
+  --color-panel: #1a1a1e;
+  --color-line: #26262b;
+  --color-lime: #c9f31e;
+  --color-lime-soft: #e2ff5c;
+  --color-mist: #9a9aa2;
+  --color-fog: #6d6d75;
+
+  /* Typography */
+  --font-display: "Anton", "Oswald", sans-serif;
+  --font-condensed: "Oswald", "Inter", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink text-white font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  /* Custom scrollbar for the dark aesthetic */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border-radius: 9999px;
+    border: 2px solid var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-fog);
+  }
+}
+
+@layer utilities {
+  /* Editorial section label */
+  .eyebrow {
+    @apply font-condensed uppercase tracking-[0.35em] text-lime text-xs font-semibold;
+  }
+
+  /* Outlined display text */
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+    color: transparent;
+  }
+
+  .text-stroke-lime {
+    -webkit-text-stroke: 1px rgba(201, 243, 30, 0.45);
+    color: transparent;
+  }
+
+  /* Reveal-on-scroll animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Marquee keyframes */
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Slow float for subtle motion */
+  .animate-float {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  /* Pulse for scroll cue */
+  .animate-scroll-cue {
+    animation: scrollCue 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollCue {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(8px);
+      opacity: 0.35;
+    }
+  }
+}
