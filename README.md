@@ -1,101 +1,127 @@
 # NORTHLINE FITNESS
 
-A premium, dark athletic concept website for a fictional strength & conditioning studio named **Northline Fitness**.
+A premium concept website for a fictional strength & conditioning studio named **Northline Fitness** — built with React 19, Vite, Tailwind CSS v4, and Lucide React.
 
-Designed to look like the output of a professional digital agency — cinematic gym photography, bold condensed typography, electric-lime accents, editorial asymmetric layouts, and sophisticated hover effects. No generic gym template.
-
-> ⚠️ **This is a concept / demo project.** All content — names, trainers, testimonials, prices and class timings — is fictional. Form submissions are simulated on the frontend only and are **not stored or sent anywhere** without a backend.
+Designed with the aesthetic of a professional digital agency: dark industrial photography, bold condensed typography, restrained electric-lime accents, and sophisticated scroll-based interactions.
 
 ---
 
-## ✨ Tech Stack
+### Live Demo
 
-- **React 19** — component-driven UI
-- **Vite** — fast build tooling and dev server
-- **Tailwind CSS v4** — utility-first styling with a custom theme
-- **Lucide React** — icon set
+**[PASTE YOUR VERCEL URL]**
 
-## 🚀 Getting Started
+---
+
+## 📸 Screenshots
+
+| Section | Preview |
+| :--- | :--- |
+| Hero | `![Hero section](placeholder-hero.png)` |
+| Memberships | `![Membership pricing](placeholder-memberships.png)` |
+| Class Schedule | `![Weekly schedule](placeholder-schedule.png)` |
+
+> Replace `placeholder-*.png` with your own screenshots before publishing.
+
+---
+
+## 🚀 Features
+
+| Feature | Description |
+| :--- | :--- |
+| **Dark Athletic Aesthetic** | Premium black-and-charcoal UI with electric-lime accent highlights |
+| **Cinematic Hero Section** | Full-viewport gym photography background with gradient overlays and clear value proposition |
+| **Responsive Navigation** | Fixed header that transitions on scroll; mobile-first menu with scroll-safe anchor navigation |
+| **Training Programmes** | Editorial-style showcase of Strength, Conditioning, Functional Fitness, and Personal Training |
+| **Membership Tiers** | Three-tiered pricing comparison (Essential / Performance / Elite) with interactive demo dialogs |
+| **Interactive Class Schedule** | Weekly timetable with day-switching for realistic class browsing |
+| **Enquiry Form** | Client-side validated contact form with simulated submission state — no data transmitted |
+| **SEO & Accessibility** | Complete Open Graph / Twitter metadata and semantic, ARIA-friendly markup |
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | React 19 |
+| **Build Tool** | Vite |
+| **Styling** | Tailwind CSS v4 |
+| **Icons** | Lucide React |
+
+---
+
+## 📦 Installation & Setup
 
 ```bash
-# install dependencies
+# Clone the repository
+git clone <your-repository-url>
+cd northline-fitness
+
+# Install dependencies
 npm install
 
-# start the dev server
+# Start the development server
 npm run dev
+```
 
-# production build (outputs to /dist)
+### Production Build
+
+```bash
+# Generate optimized production build
 npm run build
 
-# preview the production build
+# Preview the production build locally
 npm run preview
 ```
 
+---
+
 ## 🗂 Project Structure
 
-```
+```text
 northline-fitness/
-├── index.html                  # SEO metadata, fonts, root element
+├── index.html
 ├── public/
-│   └── favicon.svg             # brand favicon
+│   └── favicon.svg
 ├── src/
-│   ├── main.jsx                # React entry point
-│   ├── index.css               # Tailwind theme + base styles + utilities
-│   ├── App.jsx                 # page composition (section order)
-│   ├── components/
-│   │   ├── Navigation.jsx      # fixed header, scroll-spy, mobile menu
-│   │   ├── Hero.jsx            # cinematic full-viewport opener
-│   │   ├── About.jsx           # studio intro w/ asymmetric imagery
-│   │   ├── Programmes.jsx      # 4 training programmes, editorial rows
-│   │   ├── Memberships.jsx     # 3 tiers, demo pricing, CTA dialog
-│   │   ├── Trainers.jsx        # coach grid w/ hover bio reveal
-│   │   ├── ClassSchedule.jsx   # interactive weekly schedule (day tabs)
-│   │   ├── Testimonials.jsx    # clearly-labelled demo testimonials
-│   │   ├── Contact.jsx         # validated enquiry form (frontend-only)
-│   │   ├── Footer.jsx          # contact, nav, socials, watermark
-│   │   ├── Marquee.jsx         # infinite scrolling brand strip
-│   │   ├── Reveal.jsx          # scroll-triggered fade/rise animation
-│   │   └── SectionHeading.jsx  # reusable editorial section header
-│   └── data/
-│       └── content.js          # all site content in one place
+│   ├── App.jsx
+│   ├── index.css
+│   └── components/
+│       ├── Navigation.jsx
+│       ├── Hero.jsx
+│       ├── About.jsx
+│       ├── Programmes.jsx
+│       ├── Memberships.jsx
+│       ├── Trainers.jsx
+│       ├── ClassSchedule.jsx
+│       ├── Testimonials.jsx
+│       ├── Contact.jsx
+│       ├── Footer.jsx
+│       └── helpers/...
+└── package.json
 ```
 
-## 🎨 Design System
+---
 
-| Token        | Value      | Usage                                  |
-| ------------ | ---------- | -------------------------------------- |
-| `ink`        | `#0a0a0b`  | Primary background                     |
-| `charcoal`   | `#131316`  | Section / card background              |
-| `panel`      | `#1a1a1e`  | Raised panels                          |
-| `line`       | `#26262b`  | Borders / dividers                     |
-| `lime`       | `#c9f31e`  | Accent — CTAs, highlights              |
-| `mist`       | `#9a9aa2`  | Body text on dark                      |
-| `fog`        | `#6d6d75`  | Muted / secondary text                 |
+## 📱 Responsive Design
 
-**Typography**
+The entire site is mobile-first with full responsiveness across desktop and mobile breakpoints. Key responsive behaviours:
 
-- **Anton** — display headlines (condensed, uppercase)
-- **Oswald** — condensed subheads, labels, nav
-- **Inter** — body copy
+- **Navigation**: Fixed header collapses into a full-screen mobile menu on small screens.
+- **Hero**: Full-viewport photographic background adapts to any screen size while keeping text centered and legible.
+- **Grid layouts**: Memberships and class schedule stack vertically on mobile, shift to multi-column layouts on larger screens.
 
-## ⚙️ Features
+---
 
-- ✅ Fully responsive (mobile-first, desktop + mobile nav)
-- ✅ Scroll-spy navigation with animated active states
-- ✅ Smooth anchor scrolling across all sections (mobile scroll-lock issues resolved)
-- ✅ Scroll-triggered reveal animations (respects `prefers-reduced-motion`)
-- ✅ Interactive weekly class schedule with day switching
-- ✅ Membership CTAs that open a demo dialog and scroll to the enquiry form
-- ✅ Client-side form validation (name, email, phone, message) with explicit demo messaging
-- ✅ SEO metadata (title, description, Open Graph, Twitter cards with absolute fallback images)
-- ✅ Accessible markup (semantic sections, ARIA labels, focus states, unique DOM IDs)
-- ✅ Hero section: Cinematic full-viewport photographic background with clear value proposition and CTAs
+## ⚠️ Important Note
 
-## 🔒 Security & Privacy
+**This is a fictional demo project.** Northline Fitness is not a real business, and all content (trainer profiles, testimonials, pricing, schedules) is placeholder demonstration material. This project was built purely for portfolio demonstration purposes.
 
-- **No API keys or secrets** are included anywhere.
-- The contact form is **frontend-only**. It validates and simulates a submission; no data is persisted or transmitted. A backend + environment variables would be required to make it live.
+- The contact form is frontend-only; submissions are simulated client-side and are not stored or transmitted.
+- No API keys, secrets, or backend services are used.
+
+---
 
 ## 📄 License
 
-This is a design concept for portfolio demonstration. Images are sourced from Unsplash (free to use). Please replace all content and imagery before any real-world use.
+This project is a design concept for portfolio demonstration. Images are sourced from [Unsplash](https://unsplash.com/) and are free to use. Please replace all content and imagery before any real-world use.
